@@ -8,7 +8,7 @@ Plugin Name:	Composer Packages
 Description:	Composer package management.
 Author:			Epiphyt
 Author URI:		https://epiph.yt/en/
-Version:		1.1.0
+Version:		1.1.1
 License:		GPL2
 License URI:	https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain:	composer-packages

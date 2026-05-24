@@ -62,7 +62,7 @@ final class Settings {
 					<th scope="col" style="width: 300px;"><?php \esc_html_e( 'Product Name', 'composer-packages' ); ?></th>
 					<th scope="col" style="width: 200px;"><?php \esc_html_e( 'Type', 'composer-packages' ); ?></th>
 					<th scope="col"><?php \esc_html_e( 'Base Path', 'composer-packages' ); ?></th>
-					<th scope="col" style="width: 120px;"><?php \esc_html_e( 'Actions', 'composer-packages' ); ?></th>
+					<th scope="col" style="width: 130px;"><?php \esc_html_e( 'Actions', 'composer-packages' ); ?></th>
 				</tr>
 			</thead>
 			

@@ -10,7 +10,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       # Run npm build
       - uses: bahmutov/npm-install@v1
       - name: npm build
@@ -24,21 +24,21 @@ jobs:
         with:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           known_hosts: ${{ secrets.KNOWN_HOSTS }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ github.event.repository.name }}.zip
           path: ${{ github.event.repository.name }}.zip
       # Create release
       - name: Create Release
         id: create_release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ github.event.repository.name }}.zip
           name: Release ${{ github.ref_name }}
       # Transfer file to remote server
       - run: ssh ${{ secrets.REMOTE_USER }}@${{ secrets.REMOTE_HOST }} "mkdir -p ${{ secrets.REMOTE_PATH_BASE }}"
       - name: Rsync Deployments Action
-        uses: Burnett01/rsync-deployments@5.2.1
+        uses: Burnett01/rsync-deployments@v8
         with:
           switches: -ahv --exclude="assets/style/scss" --exclude=".*" --exclude="node_modules" --exclude="composer.*" --exclude="package*.json" --exclude="phpstan.neon.dist" --exclude="webpack.config.js"
           path: ./${{ github.event.repository.name }}-build/
@@ -54,6 +54,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: release
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ github.event.repository.name }}.zip

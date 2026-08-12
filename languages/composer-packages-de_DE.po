@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/composer-"
 "packages\n"
-"POT-Creation-Date: 2025-05-16T10:08:47+00:00\n"
+"POT-Creation-Date: 2026-08-12T15:59:57+00:00\n"
 "PO-Revision-Date: 2025-05-16 12:09+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -34,7 +34,7 @@ msgstr "Epiphyt"
 msgid "https://epiph.yt/en/"
 msgstr "https://epiph.yt/"
 
-#: inc/action/class-request.php:120
+#: inc/action/class-request.php:177
 msgid ""
 "Please provide a valid basic auth file via auth.json, using your email "
 "address as the username, and your license key as the password."
@@ -43,7 +43,7 @@ msgstr ""
 "und benutze deine E-Mail-Adresse als Benutzernamen und deinen "
 "Lizenzschlüssel als Passwort."
 
-#: inc/action/class-request.php:129
+#: inc/action/class-request.php:186
 msgid ""
 "The requested file could not be found. Please verify that the product in "
 "this version exists."
@@ -51,7 +51,7 @@ msgstr ""
 "Die angeforderte Datei konnte nicht gefunden werden. Bitte prüfe, ob das "
 "Produkt in dieser Version existiert."
 
-#: inc/action/class-request.php:137
+#: inc/action/class-request.php:194
 msgid "Epiphyt Packages API"
 msgstr "Epiphyt-Paket-API"
 
@@ -67,23 +67,23 @@ msgstr "Keine Produkte gefunden."
 msgid "– Please select –"
 msgstr "– Bitte auswählen –"
 
-#: inc/admin/class-post-fields.php:59
+#: inc/admin/class-post-fields.php:48
 msgid "Product"
 msgstr "Produkt"
 
-#: inc/admin/class-post-fields.php:66
+#: inc/admin/class-post-fields.php:55
 msgid "Version"
 msgstr "Version"
 
-#: inc/admin/class-post-fields.php:73
+#: inc/admin/class-post-fields.php:62
 msgid "Authentication required"
 msgstr "Authentifizierung erforderlich"
 
-#: inc/admin/class-post-fields.php:148
+#: inc/admin/class-post-fields.php:137
 msgid "Invalid nonce."
 msgstr "Ungültige Nonce."
 
-#: inc/admin/class-post-fields.php:153
+#: inc/admin/class-post-fields.php:142
 msgid "You are not allowed to edit a package."
 msgstr "Du hast keine Berechtigung, ein Paket zu bearbeiten."
 
@@ -139,117 +139,232 @@ msgstr ""
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: inc/class-post-type.php:37
+#. translators: maximum upload file size
+#: inc/api/class-packages-controller.php:72
+#, php-format
+msgid ""
+"The request exceeds the maximum upload file size of %s and has been "
+"discarded by the server."
+msgstr ""
+"Die Anfrage überschreitet die maximale Upload-Dateigröße von %s und wurde "
+"vom Server verworfen."
+
+#: inc/api/class-packages-controller.php:148
+msgid "You need to authenticate to manage packages."
+msgstr "Du musst dich authentifizieren, um Pakete zu verwalten."
+
+#: inc/api/class-packages-controller.php:155
+msgid "You are not allowed to manage packages."
+msgstr "Du hast keine Berechtigung, Pakete zu verwalten."
+
+#: inc/api/class-packages-controller.php:175
+msgid "Whether downloading the package requires authentication."
+msgstr "Ob das Herunterladen des Pakets eine Authentifizierung erfordert."
+
+#: inc/api/class-packages-controller.php:179
+msgid "Whether the package has been created instead of updated."
+msgstr "Ob das Paket erstellt statt aktualisiert wurde."
+
+#: inc/api/class-packages-controller.php:184
+msgid "Absolute path of the package file."
+msgstr "Absoluter Pfad der Paket-Datei."
+
+#: inc/api/class-packages-controller.php:189
+msgid "Unique identifier of the package."
+msgstr "Eindeutige Kennung des Pakets."
+
+#: inc/api/class-packages-controller.php:198
+msgid "Name of the product this package belongs to."
+msgstr "Name des Produkts, zu dem dieses Paket gehört."
+
+#: inc/api/class-packages-controller.php:207
+msgid "Version of the package."
+msgstr "Version des Pakets."
+
+#: inc/api/class-packages-controller.php:290
+msgid ""
+"There is no product with this name. Please add the product in the plugin "
+"settings first."
+msgstr ""
+"Es gibt kein Produkt mit diesem Namen. Bitte füge das Produkt zuerst in den "
+"Plugin-Einstellungen hinzu."
+
+#: inc/api/class-packages-controller.php:325
+msgid ""
+"The version may only contain letters, digits, dots, plus signs, underscores "
+"and hyphens, and must start with a letter or a digit."
+msgstr ""
+"Die Version darf nur Buchstaben, Ziffern, Punkte, Pluszeichen, Unterstriche "
+"und Bindestriche enthalten und muss mit einem Buchstaben oder einer Ziffer "
+"beginnen."
+
+#: inc/class-post-type.php:56
 msgid "Data"
 msgstr "Daten"
 
-#: inc/class-post-type.php:53
+#: inc/class-post-type.php:72
 msgid "Package name"
 msgstr "Paketname"
 
-#: inc/class-post-type.php:61
+#: inc/class-post-type.php:80
 msgid "Package version"
 msgstr "Paketversion"
 
-#: inc/class-post-type.php:79 inc/class-post-type.php:80
+#: inc/class-post-type.php:98 inc/class-post-type.php:99
 msgid "Add Package"
 msgstr "Paket hinzufügen"
 
-#: inc/class-post-type.php:81
+#: inc/class-post-type.php:100
 msgid "All Packages"
 msgstr "Alle Pakete"
 
-#: inc/class-post-type.php:82
+#: inc/class-post-type.php:101
 msgid "Package Archive"
 msgstr "Paket-Archiv"
 
-#: inc/class-post-type.php:83
+#: inc/class-post-type.php:102
 msgid "Package Attributes"
 msgstr "Paket-Attribute"
 
-#: inc/class-post-type.php:84
+#: inc/class-post-type.php:103
 msgid "Edit Package"
 msgstr "Paket bearbeiten"
 
-#: inc/class-post-type.php:85
+#: inc/class-post-type.php:104
 msgid "Featured Image"
 msgstr "Beitragsbild"
 
-#: inc/class-post-type.php:86
+#: inc/class-post-type.php:105
 msgid "Filter Packages list"
 msgstr "Paketliste filtern"
 
-#: inc/class-post-type.php:87
+#: inc/class-post-type.php:106
 msgid "Insert into Package"
 msgstr "Zu Paket hinzufügen"
 
-#: inc/class-post-type.php:88
+#: inc/class-post-type.php:107
 msgid "Packages list"
 msgstr "Paketliste"
 
-#: inc/class-post-type.php:89
+#: inc/class-post-type.php:108
 msgid "Packages list navigation"
 msgstr "Paket-Listennavigation"
 
-#: inc/class-post-type.php:90 inc/class-post-type.php:92
+#: inc/class-post-type.php:109 inc/class-post-type.php:111
 msgid "Packages"
 msgstr "Pakete"
 
-#: inc/class-post-type.php:91
+#: inc/class-post-type.php:110
 msgctxt "Post Type General Name"
 msgid "Packages"
 msgstr "Pakete"
 
-#: inc/class-post-type.php:93
+#: inc/class-post-type.php:112
 msgid "New Package"
 msgstr "Neues Paket"
 
-#: inc/class-post-type.php:94
+#: inc/class-post-type.php:113
 msgid "Not found"
 msgstr "Nicht gefunden"
 
-#: inc/class-post-type.php:95
+#: inc/class-post-type.php:114
 msgid "Not found in Trash"
 msgstr "Nicht im Papierkorb gefunden"
 
-#: inc/class-post-type.php:97
+#: inc/class-post-type.php:116
 msgid "Remove featured image"
 msgstr "Beitragsbild entfernen"
 
-#: inc/class-post-type.php:98
+#: inc/class-post-type.php:117
 msgid "Search Package"
 msgstr "Pakete suchen"
 
-#: inc/class-post-type.php:99
+#: inc/class-post-type.php:118
 msgid "Set featured image"
 msgstr "Beitragsbild festlegen"
 
-#: inc/class-post-type.php:100
+#: inc/class-post-type.php:119
 msgctxt "Post Type Singular Name"
 msgid "Package"
 msgstr "Paket"
 
-#: inc/class-post-type.php:101
+#: inc/class-post-type.php:120
 msgid "Update Package"
 msgstr "Paket aktualisieren"
 
-#: inc/class-post-type.php:102
+#: inc/class-post-type.php:121
 msgid "Uploaded to this Package"
 msgstr "Hochgeladen zu diesem Paket"
 
-#: inc/class-post-type.php:103
+#: inc/class-post-type.php:122
 msgid "Use as featured image"
 msgstr "Als Beitragsbild nutzen"
 
-#: inc/class-post-type.php:104
+#: inc/class-post-type.php:123
 msgid "View Package"
 msgstr "Paket anzeigen"
 
-#: inc/class-post-type.php:105
+#: inc/class-post-type.php:124
 msgid "View Packages"
 msgstr "Pakete anzeigen"
 
-#: inc/class-post-type.php:147
+#: inc/class-post-type.php:165
 msgctxt "unknown version number"
 msgid "unknown"
 msgstr "unbekannt"
+
+#. translators: maximum upload file size
+#: inc/data/class-package.php:191
+#, php-format
+msgid "The uploaded file exceeds the maximum upload file size of %s."
+msgstr ""
+"Die hochgeladene Datei überschreitet die maximale Upload-Dateigröße von %s."
+
+#: inc/data/class-package.php:195
+msgid "The file has been uploaded only partially."
+msgstr "Die Datei wurde nur teilweise hochgeladen."
+
+#: inc/data/class-package.php:197
+msgid "No file has been uploaded."
+msgstr "Es wurde keine Datei hochgeladen."
+
+#: inc/data/class-package.php:200
+msgid ""
+"The uploaded file could not be written to a temporary directory on the "
+"server."
+msgstr ""
+"Die hochgeladene Datei konnte nicht in ein temporäres Verzeichnis auf dem "
+"Server geschrieben werden."
+
+#: inc/data/class-package.php:202
+msgid "A PHP extension stopped the file upload."
+msgstr "Eine PHP-Erweiterung hat den Datei-Upload abgebrochen."
+
+#: inc/data/class-package.php:204
+msgid "The file could not be uploaded."
+msgstr "Die Datei konnte nicht hochgeladen werden."
+
+#: inc/data/class-package.php:278
+msgid "The uploaded file could not be found."
+msgstr "Die hochgeladene Datei konnte nicht gefunden werden."
+
+#: inc/data/class-package.php:288
+msgid "The uploaded file is not a ZIP file."
+msgstr "Die hochgeladene Datei ist keine ZIP-Datei."
+
+#: inc/data/class-package.php:298
+msgid ""
+"The base path of this product is unset or invalid. Please configure it in "
+"the plugin settings."
+msgstr ""
+"Der Basis-Pfad dieses Produkts ist nicht gesetzt oder ungültig. Bitte "
+"konfiguriere ihn in den Plugin-Einstellungen."
+
+#: inc/data/class-package.php:308
+msgid "The base path of this product doesn’t exist or is not writable."
+msgstr ""
+"Der Basis-Pfad dieses Produkts existiert nicht oder ist nicht schreibbar."
+
+#: inc/data/class-package.php:316
+msgid "The uploaded file could not be stored."
+msgstr "Die hochgeladene Datei konnte nicht gespeichert werden."

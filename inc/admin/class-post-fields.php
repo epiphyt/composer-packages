@@ -28,18 +28,7 @@ final class Post_Fields {
 	/**
 	 * Get all settings fields.
 	 * 
-	 * @return	array{
-	 * 	array{
-	 * 		classes?: string[],
-	 * 		description?: string,
-	 * 		name: string,
-	 * 		option_type?: string,
-	 * 		options?: string[][],
-	 * 		scope: string[],
-	 * 		title: string,
-	 * 		type: string,
-	 * 	}
-	 * } Settings fields
+	 * @return	array{array{classes?: string[], description?: string, name: string, option_type?: string, options?: string[][], scope: string[], title: string, type: string}} Settings fields
 	 */
 	public static function get(): array {
 		$products = Product::get_list();
@@ -136,7 +125,7 @@ final class Post_Fields {
 	/**
 	 * Save the fields as post meta.
 	 * 
-	 * @param	int			$post_id The ID of the post
+	 * @param	int		$post_id The ID of the post
 	 */
 	public static function save( int $post_id ): void {
 		// verify nonce
@@ -155,10 +144,8 @@ final class Post_Fields {
 		
 		// e.g. on trash this gets fired but without POST data
 		// this would den result in deleting the post meta data
-		if (
-			( ! isset( $_POST['action'] ) || $_POST['action'] !== 'editpost' ) // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			&& ( ! \defined( 'REST_REQUEST' ) || ( \defined( 'REST_REQUEST' ) && ! \REST_REQUEST ) )
-		) {
+		// programmatic saves (e.g. via REST API) store their data themselves
+		if ( ! isset( $_POST['action'] ) || $_POST['action'] !== 'editpost' ) {
 			return;
 		}
 		

@@ -29,6 +29,25 @@ final class Post_Type {
 	}
 	
 	/**
+	 * Get the generated post title of a package.
+	 * 
+	 * @since	1.2.0
+	 * 
+	 * @param	string	$name Package name
+	 * @param	string	$version Package version
+	 * @return	string Generated post title, empty if the product is unknown
+	 */
+	public static function get_generated_title( string $name, string $version ): string {
+		$product = Product::get_by_name( $name );
+		
+		if ( empty( $product['title'] ) ) {
+			return '';
+		}
+		
+		return \trim( \sprintf( '%1$s v%2$s', $product['title'], $version ) );
+	}
+	
+	/**
 	 * Add custom meta boxes.
 	 */
 	public static function register_meta_boxes(): void {
@@ -143,12 +162,12 @@ final class Post_Type {
 		}
 		
 		$name = \sanitize_text_field( \wp_unslash( $_POST['name'] ) );
-		$product = Product::get_by_name( $name );
 		$version = \sanitize_text_field( \wp_unslash( $_POST['version'] ?? \_x( 'unknown', 'unknown version number', 'composer-packages' ) ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		$title = self::get_generated_title( $name, $version );
 		
-		if ( ! empty( $product['title'] ) ) {
-			$post_data['post_title'] = \trim( \sprintf( '%1$s v%2$s', $product['title'], $version ) );
+		if ( ! empty( $title ) ) {
+			$post_data['post_title'] = $title;
 		}
 		
 		return $post_data;

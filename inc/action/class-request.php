@@ -3,6 +3,7 @@ declare(strict_types = 1);
 
 namespace epiphyt\Composer_Packages\action;
 
+use epiphyt\Composer_Packages\api\Packages_Controller;
 use epiphyt\Composer_Packages\data\Composer;
 use epiphyt\Composer_Packages\data\Package;
 
@@ -51,6 +52,27 @@ final class Request {
 	}
 	
 	/**
+	 * Get the path of the current request without any query arguments.
+	 * 
+	 * @since	1.2.0
+	 * 
+	 * @return	string Request path
+	 */
+	private static function get_request_path(): string {
+		$request_uri = \wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		
+		if ( ! \is_string( $request_uri ) ) {
+			return '/';
+		}
+		
+		if ( \str_contains( $request_uri, '?' ) ) {
+			$request_uri = \substr( $request_uri, 0, \strpos( $request_uri, '?' ) ); // @phpstan-ignore argument.type
+		}
+		
+		return $request_uri;
+	}
+	
+	/**
 	 * Get a JSON response.
 	 * 
 	 * @param	mixed	$data Data to return as JSON
@@ -86,10 +108,49 @@ final class Request {
 	}
 	
 	/**
+	 * Check whether the current request is a request to the package REST API route.
+	 * 
+	 * Since this check runs on 'init', the REST_REQUEST constant isn’t defined yet
+	 * and the route needs to be recognized by its URL. Only this exact route is
+	 * allowed to pass through, any other request – including any other REST API
+	 * route – is still processed by this class.
+	 * 
+	 * @since	1.2.0
+	 * 
+	 * @return	bool Whether the current request is a request to the package REST API route
+	 */
+	private static function is_package_api_request(): bool {
+		if ( \wp_is_serving_rest_request() ) {
+			return true;
+		}
+		
+		$request_method = \sanitize_text_field( \wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) );
+		
+		if ( $request_method !== 'POST' ) {
+			return false;
+		}
+		
+		$route = Packages_Controller::REST_NAMESPACE . '/' . Packages_Controller::REST_BASE;
+		
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		// requests without pretty permalinks
+		if ( ! empty( $_GET['rest_route'] ) && \is_string( $_GET['rest_route'] ) ) {
+			return \trim( \sanitize_text_field( \wp_unslash( $_GET['rest_route'] ) ), '/' ) === $route;
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		
+		// requests with pretty permalinks
+		$home_url_parts = self::get_home_url_parts();
+		$rest_path = \trailingslashit( $home_url_parts['path'] ) . \trailingslashit( \rest_get_url_prefix() ) . $route;
+		
+		return \untrailingslashit( self::get_request_path() ) === \untrailingslashit( $rest_path );
+	}
+	
+	/**
 	 * Process request.
 	 */
 	public static function process(): void {
-		if ( \is_admin() || \is_login() || \wp_doing_ajax() || \wp_doing_cron() ) {
+		if ( \is_admin() || \is_login() || \wp_doing_ajax() || \wp_doing_cron() || self::is_package_api_request() ) {
 			return;
 		}
 		
@@ -97,11 +158,7 @@ final class Request {
 		
 		$home_url_parts = self::get_home_url_parts();
 		$home_url_parts['path'] = \trailingslashit( $home_url_parts['path'] );
-		$request_uri = \wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		
-		if ( \str_contains( $request_uri, '?' ) ) {
-			$request_uri = \substr( $request_uri, 0, \strpos( $request_uri, '?' ) ); // @phpstan-ignore argument.type
-		}
+		$request_uri = self::get_request_path();
 		
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.Security.NonceVerification.Recommended
 		if ( $request_uri === $home_url_parts['path'] . 'packages.json' ) {

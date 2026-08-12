@@ -155,7 +155,7 @@ final class Field {
 		 * Filter the current field value.
 		 * 
 		 * @param	string	$current_value Current field value
-		 * @param	array $field Current field
+		 * @param	array	$field Current field
 		 */
 		$current_value = (string) \apply_filters( 'composer_packages_field_current_value', $current_value, $field );
 		

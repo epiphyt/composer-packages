@@ -7,6 +7,7 @@ use epiphyt\Composer_Packages\action\Request;
 use epiphyt\Composer_Packages\admin\Assets;
 use epiphyt\Composer_Packages\admin\Post_Fields;
 use epiphyt\Composer_Packages\admin\Settings;
+use epiphyt\Composer_Packages\api\Packages_Controller;
 
 /**
  * The main plugin class.
@@ -23,6 +24,7 @@ final class Plugin {
 		\add_action( 'init', [ self::class, 'load_textdomain' ], 0 );
 		
 		Assets::init();
+		Packages_Controller::init();
 		Post_Fields::init();
 		Post_Type::init();
 		Request::init();

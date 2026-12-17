@@ -24,9 +24,10 @@ jobs:
         with:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           known_hosts: ${{ secrets.KNOWN_HOSTS }}
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
-          name: ${{ github.event.repository.name }}.zip
+          # The file is already a ZIP, so upload it as is (the file name is used as artifact name)
+          archive: false
           path: ${{ github.event.repository.name }}.zip
       # Create release
       - name: Create Release
@@ -57,3 +58,5 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: ${{ github.event.repository.name }}.zip
+          # Keep the ZIP file instead of extracting it
+          skip-decompress: true
